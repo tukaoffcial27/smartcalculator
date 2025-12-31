@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <title>Smart Pricing Calculator Pro — Anti Boncos</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Aplikasi hitung harga jual otomatis (HPP & Margin). Fitur Smart Mark-up untuk menutupi potongan admin marketplace (Shopee/Tokopedia/TikTok).">
+
+  <meta name="google-site-verification" content="njIkUDWT97ucMoKWITvNsIlrf_hy8i9DmwQhoPbelQw" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            finance: {
+              primary: '#10b981',   /* Emerald Green (Profit) */
+              dark: '#059669',
+              slate: '#334155',     /* Slate Blue (Professional) */
+              bg: '#f8fafc'
+            },
+            danger: '#ef4444',
+            warning: '#f59e0b'
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          },
+          animation: {
+            'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="bg-finance-bg text-gray-800 font-sans">
+
+<div id="sticky-timer" class="fixed top-0 left-0 w-full bg-finance-slate text-white text-center py-2 z-50 shadow-md hidden border-b border-finance-primary">
+  <p class="text-sm md:text-base font-medium">
+    📈 PROMO ANTI BONCOS BERAKHIR: 
+    <span id="timer-display" class="bg-finance-primary text-white px-2 py-0.5 rounded ml-2 font-mono text-lg font-bold">02:00:00</span>
+  </p>
+</div>
+
+<div class="h-10"></div>
+
+<section class="bg-white py-20 px-6 relative overflow-hidden border-b border-gray-200">
+  <div class="absolute top-0 left-0 w-full h-full opacity-5 bg-[url('https://www.transparenttextures.com/patterns/graphy.png')]"></div>
+
+  <div class="max-w-4xl mx-auto text-center relative z-10">
+    <div class="inline-block bg-finance-primary/10 border border-finance-primary text-finance-dark px-6 py-1 rounded-full text-xs font-bold mb-8 tracking-wider uppercase shadow-sm">
+      ✦ Wajib Punya Seller Online
+    </div>
+    
+    <h1 class="text-4xl md:text-6xl font-bold leading-tight mb-6 text-finance-slate">
+      Stop Jualan Kalau <br>
+      <span class="text-finance-primary">Cuma Balik Modal!</span>
+    </h1>
+
+    <p class="text-lg text-gray-500 max-w-2xl mx-auto mb-10 font-light leading-relaxed">
+      Hitung HPP dengan akurat. Aplikasi ini otomatis melakukan <strong>Mark-up Harga</strong> untuk menutupi potongan Admin Marketplace (Shopee/Tokopedia/TikTok). Pastikan profit bersih mendarat di rekening.
+    </p>
+
+    <div class="mb-10 p-6 bg-finance-slate rounded-xl inline-block shadow-2xl relative text-white">
+      <div class="absolute -top-3 -right-3 bg-warning text-white text-[10px] font-bold px-3 py-1 rounded-full shadow-md">HEMAT 50%</div>
+      <p class="text-xs text-gray-400 mb-2 uppercase tracking-widest font-bold">Investasi Bisnis</p>
+      <div class="flex items-center justify-center gap-5">
+        <span class="line-through text-gray-500 text-xl font-mono">Rp 99.000</span>
+        <span class="text-finance-primary text-5xl font-mono font-bold">Rp 49.000</span>
+      </div>
+    </div>
+
+    <div class="flex flex-col md:flex-row gap-5 justify-center">
+      <a href="#checkout" class="bg-finance-primary text-white px-8 py-4 rounded-lg font-bold text-xl hover:bg-finance-dark transition transform hover:-translate-y-1 flex items-center justify-center gap-3 shadow-lg shadow-green-200">
+        <span>💸</span> Amankan Profit
+      </a>
+      <a href="#demo" class="border border-gray-300 text-gray-500 px-8 py-4 rounded-lg font-bold text-xl hover:bg-gray-50 transition">
+        Lihat Cara Kerja
+      </a>
+    </div>
+
+    <p class="text-xs text-gray-400 mt-8 flex justify-center gap-6 font-medium">
+      <span>[ ADMIN FEE PROTECTION ]</span>
+      <span>[ HPP BREAKDOWN ]</span>
+      <span>[ DATABASE PRODUK ]</span>
+    </p>
+  </div>
+</section>
+
+<section class="bg-finance-bg border-b border-gray-200 py-12 shadow-inner relative z-20">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-10 text-center divide-x divide-gray-200">
+      
+      <div class="flex flex-col items-center">
+        <span class="text-4xl font-extrabold text-finance-slate mb-1 font-mono">50k+</span>
+        <span class="text-xs text-gray-500 font-bold uppercase tracking-wide">Produk Dihitung</span>
+      </div>
+
+      <div class="flex flex-col items-center">
+        <span class="text-4xl font-extrabold text-finance-primary mb-1 font-mono">100%</span>
+        <span class="text-xs text-gray-500 font-bold uppercase tracking-wide">Akurat & Aman</span>
+      </div>
+
+      <div class="flex flex-col items-center">
+        <span class="text-4xl font-extrabold text-finance-slate mb-1 font-mono">10k+</span>
+        <span class="text-xs text-gray-500 font-bold uppercase tracking-wide">Seller Terbantu</span>
+      </div>
+
+      <div class="flex flex-col items-center">
+        <span class="text-4xl font-extrabold text-warning mb-1 font-mono">4.9/5</span>
+        <span class="text-xs text-gray-500 font-bold uppercase tracking-wide">Rating User</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="demo" class="py-20 px-6 bg-white">
+  <div class="max-w-6xl mx-auto text-center">
+    <h2 class="text-3xl font-bold mb-4 text-finance-slate">Kalkulator Pintar Penjual Cerdas</h2>
+    <p class="text-gray-500 mb-12 max-w-2xl mx-auto">
+      Antarmuka bersih dan mudah digunakan. Cukup masukkan HPP, target profit, dan biaya admin. Biarkan sistem menghitung harga jual ideal untuk Anda.
+    </p>
+
+    <div class="grid md:grid-cols-3 gap-8 items-start">
+      <div class="group relative rounded-xl shadow-xl border border-gray-100 bg-white overflow-hidden hover:shadow-2xl transition duration-300">
+        <div class="absolute top-0 left-0 bg-finance-slate text-white text-xs px-3 py-1 font-bold z-10 uppercase tracking-wider">Detail HPP</div>
+        <img src="preview-pricing.jpg" alt="Input Bahan Baku" class="w-full h-auto transform group-hover:scale-102 transition duration-700">
+      </div>
+      
+      <div class="group relative rounded-xl shadow-xl border-2 border-finance-primary bg-white overflow-hidden hover:shadow-2xl transition duration-300 ring-4 ring-green-50">
+        <div class="absolute top-0 left-0 bg-finance-primary text-white text-xs px-3 py-1 font-bold z-10 uppercase tracking-wider">Fitur Admin Fee</div>
+        <div class="absolute bottom-0 w-full bg-finance-slate/90 text-white text-center text-xs py-2">Rekomendasi Harga Jual Otomatis</div>
+        <img src="preview-pricing1.jpg" alt="Hasil Perhitungan" class="w-full h-auto transform group-hover:scale-102 transition duration-700">
+      </div>
+
+      <div class="group relative rounded-xl shadow-xl border border-gray-100 bg-white overflow-hidden hover:shadow-2xl transition duration-300">
+        <div class="absolute top-0 left-0 bg-finance-slate text-white text-xs px-3 py-1 font-bold z-10 uppercase tracking-wider">Mobile Friendly</div>
+        <img src="preview-pricing2.jpg" alt="Tampilan HP" class="w-full h-auto transform group-hover:scale-102 transition duration-700">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-20 px-6 bg-finance-bg">
+  <div class="max-w-5xl mx-auto">
+    <h2 class="text-3xl font-bold text-center mb-16 text-finance-slate">
+      Selamatkan <span class="text-finance-primary">Profit Bisnis Anda</span>
+    </h2>
+
+    <div class="grid md:grid-cols-2 gap-10 items-center">
+      <div class="space-y-8">
+        
+        <div class="flex gap-5">
+          <div class="bg-finance-primary p-3 rounded-lg h-fit text-white shadow-lg">
+            <i class="fa-solid fa-calculator text-xl"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-xl mb-1 text-finance-slate">Smart Mark-up Engine</h3>
+            <p class="text-gray-600 text-sm leading-relaxed">
+              Sistem menggunakan rumus khusus untuk menaikkan harga jual, sehingga ketika dipotong biaya admin (misal 6% - 10%), uang yang masuk ke rekening tetap UTUH sesuai target profit.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex gap-5">
+          <div class="bg-finance-primary p-3 rounded-lg h-fit text-white shadow-lg">
+            <i class="fa-solid fa-list-check text-xl"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-xl mb-1 text-finance-slate">HPP Breakdown</h3>
+            <p class="text-gray-600 text-sm leading-relaxed">
+              Memisahkan hitungan "Bahan Baku" (Modal Produk) dan "Biaya Operasional" (Listrik, Kemasan, Gaji) agar HPP Anda benar-benar akurat dan tidak ada biaya tersembunyi.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex gap-5">
+          <div class="bg-finance-primary p-3 rounded-lg h-fit text-white shadow-lg">
+            <i class="fa-solid fa-database text-xl"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-xl mb-1 text-finance-slate">Database Produk</h3>
+            <p class="text-gray-600 text-sm leading-relaxed">
+              Punya ratusan produk? Simpan perhitungan Anda dengan fitur SAVE. Bisa dibuka kembali (LOAD) kapan saja tanpa perlu menghitung ulang dari nol.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white p-8 rounded-xl shadow-2xl border border-gray-200 relative overflow-hidden">
+        <h4 class="font-bold mb-6 text-center text-finance-slate border-b border-gray-100 pb-4 tracking-widest">HITUNG MANUAL vs SMART PRICING</h4>
+        <div class="space-y-5 text-sm">
+          <div class="flex justify-between items-center border-b border-gray-50 pb-2">
+            <span class="text-gray-500">Potongan Admin</span>
+            <span class="text-red-500 font-bold">❌ Sering Lupa Dihitung</span>
+          </div>
+           <div class="flex justify-between items-center border-b border-gray-50 pb-2">
+            <span class="text-gray-500">Biaya Overhead</span>
+            <span class="text-red-500 font-bold">❌ Sering Terabaikan</span>
+          </div>
+           <div class="flex justify-between items-center border-b border-gray-50 pb-2">
+            <span class="text-gray-500">Profit Akhir</span>
+            <span class="text-red-500 font-bold">❌ Boncos / Meleset</span>
+          </div>
+          <div class="bg-finance-primary p-5 rounded-lg text-center mt-6 text-white">
+            <p class="font-bold mb-1 uppercase tracking-widest text-xs opacity-90">Smart Pricing Calculator</p>
+            <p class="text-lg font-bold">✅ PROFIT AMAN & TERJAGA</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-20 px-6 bg-white">
+  <div class="max-w-5xl mx-auto text-center">
+    <h2 class="text-3xl font-bold mb-12 text-finance-slate">4 Langkah Anti Rugi</h2>
+    
+    <div class="grid md:grid-cols-4 gap-8 text-left">
+      <div class="relative pl-8 border-l-2 border-finance-primary">
+        <div class="absolute -left-3 top-0 bg-finance-slate text-white w-6 h-6 rounded-full text-center font-bold text-sm leading-6">1</div>
+        <h4 class="font-bold text-lg mb-2 text-finance-slate">Buka App</h4>
+        <p class="text-sm text-gray-500">Akses file HTML di HP atau Laptop Anda.</p>
+      </div>
+      <div class="relative pl-8 border-l-2 border-finance-primary">
+        <div class="absolute -left-3 top-0 bg-finance-slate text-white w-6 h-6 rounded-full text-center font-bold text-sm leading-6">2</div>
+        <h4 class="font-bold text-lg mb-2 text-finance-slate">Input HPP</h4>
+        <p class="text-sm text-gray-500">Masukkan detail harga bahan baku dan biaya operasional per pcs.</p>
+      </div>
+      <div class="relative pl-8 border-l-2 border-finance-primary">
+        <div class="absolute -left-3 top-0 bg-finance-slate text-white w-6 h-6 rounded-full text-center font-bold text-sm leading-6">3</div>
+        <h4 class="font-bold text-lg mb-2 text-finance-slate">Target Profit</h4>
+        <p class="text-sm text-gray-500">Tentukan mau untung berapa (Persen % atau Nominal Rp).</p>
+      </div>
+      <div class="relative pl-8 border-l-2 border-finance-primary">
+        <div class="absolute -left-3 top-0 bg-finance-slate text-white w-6 h-6 rounded-full text-center font-bold text-sm leading-6">4</div>
+        <h4 class="font-bold text-lg mb-2 text-finance-slate">Set Admin</h4>
+        <p class="text-sm text-gray-500">Isi % Admin Fee Marketplace. Harga jual rekomendasi langsung muncul.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="checkout" class="py-24 px-6 bg-finance-slate text-white text-center relative overflow-hidden">
+   <div class="absolute top-0 right-0 w-80 h-80 bg-finance-primary rounded-full mix-blend-overlay filter blur-3xl opacity-20 animate-pulse-slow"></div>
+   <div class="absolute bottom-0 left-0 w-80 h-80 bg-blue-500 rounded-full mix-blend-overlay filter blur-3xl opacity-10 animate-pulse-slow"></div>
+
+  <div class="max-w-4xl mx-auto relative z-10">
+    <h2 class="text-3xl md:text-5xl font-bold mb-6">Investasi Sekali, Cuan Berkali-kali</h2>
+    <p class="text-gray-300 mb-10 text-lg">
+      Jangan biarkan bisnis Anda rugi hanya karena salah menetapkan harga.<br>
+      Dapatkan alat hitung profesional ini sekarang juga.
+    </p>
+
+    <div class="bg-white text-finance-slate p-10 rounded-xl shadow-2xl max-w-lg mx-auto border-4 border-finance-primary/30 mb-10 relative transform hover:scale-105 transition duration-300">
+      <div class="absolute -top-4 right-4 bg-warning text-white px-6 py-1 rounded-full text-sm font-bold shadow-lg uppercase tracking-wide">
+        Diskon 50%
+      </div>
+
+      <div class="flex justify-between items-end mb-4 border-b border-gray-200 pb-4">
+        <span class="text-gray-400 font-bold">Harga Normal</span>
+        <span class="line-through text-gray-400 font-mono">Rp 99.000</span>
+      </div>
+      <div class="flex justify-between items-end mb-8">
+        <span class="text-finance-primary font-bold text-xl animate-pulse uppercase tracking-widest">HARGA PROMO</span>
+        <span class="text-6xl font-bold text-finance-slate font-mono">Rp 49rb</span>
+      </div>
+      
+      <a href="http://lynk.id/tukastore/w1yz3vkpzngq/checkout" class="block w-full bg-finance-primary text-white font-bold text-xl py-5 rounded-lg hover:bg-finance-dark hover:shadow-xl transition shadow-md uppercase tracking-wide">
+        DOWNLOAD SEKARANG ➔
+      </a>
+      <p class="text-xs text-gray-400 mt-4">Sekali bayar. Akses selamanya. Garansi Uang Kembali.</p>
+    </div>
+
+    <div class="text-sm text-gray-400 space-x-6 flex justify-center items-center">
+      <span class="flex items-center gap-2"><span class="text-warning">★</span> 4.9/5 Rating</span>
+      <span>•</span>
+      <span>Dipakai 10.000+ UMKM</span>
+    </div>
+  </div>
+</section>
+
+<footer class="bg-gray-900 text-gray-500 py-10 text-center text-sm border-t border-gray-800">
+  <p>© 2025 Smart Pricing Calculator Pro. All Rights Reserved.</p>
+  <p class="mt-3 text-xs">Produk digital untuk kesuksesan UMKM Indonesia.</p>
+</footer>
+
+<script>
+  // === LOGIKA TIMER (KEY UNIK: PRICING) ===
+  document.addEventListener('DOMContentLoaded', function() {
+    const timerElement = document.getElementById('timer-display');
+    const stickyBar = document.getElementById('sticky-timer');
+    // Key storage dibedakan
+    const STORAGE_KEY = 'pricing_promo_endtime'; 
+    const DURATION_HOURS = 2;
+
+    stickyBar.classList.remove('hidden');
+
+    let endTime = localStorage.getItem(STORAGE_KEY);
+
+    if (!endTime) {
+      const now = new Date();
+      now.setHours(now.getHours() + DURATION_HOURS);
+      endTime = now.getTime();
+      localStorage.setItem(STORAGE_KEY, endTime);
+    }
+
+    function updateTimer() {
+      const now = new Date().getTime();
+      const distance = endTime - now;
+
+      if (distance < 0) {
+        timerElement.innerHTML = "00:00:00";
+        return;
+      }
+
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      timerElement.innerHTML = 
+        (hours < 10 ? "0" + hours : hours) + ":" + 
+        (minutes < 10 ? "0" + minutes : minutes) + ":" + 
+        (seconds < 10 ? "0" + seconds : seconds);
+    }
+
+    setInterval(updateTimer, 1000);
+    updateTimer(); 
+  });
+</script>
+
+</body>
+</html>
