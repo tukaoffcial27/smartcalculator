@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Link ke sitemap otomatis Anda
+Sitemap: https://smartcalculator.guidify.app/sitemap.xml
